@@ -1,0 +1,59 @@
+from telegram import Update
+from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
+
+BOT_TOKEN = 8503219433:AAHVQLx7m8Q5o0u4EcfyithY6k6pzLQPBfI
+
+WELCOME_TEXT = 
+🚌 Welcome to *KBBSTRAVELS
+
+Please choose an option:
+1️⃣ Bus Timings
+2️⃣ Ticket Price
+3️⃣ Booking
+4️⃣ Cancellation
+5️⃣ Contact Driver
+6️⃣ Talk to Human Support
+
+Reply with option number (1-6)
+"""
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(WELCOME_TEXT, parse_mode="Markdown")
+
+async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = update.message.text.strip()
+
+    if text == "1":
+        reply = "🕒 Bus Timings:\n• Morning: 6 AM\n• Afternoon: 1 PM\n• Night: 9 PM"
+
+    elif text == "2":
+        reply = "💰 Ticket Price:\n• AC Bus: ₹800\n• Non-AC Bus: ₹500"
+
+    elif text == "3":
+        reply = "🎟 Booking:\nPlease send:\n• Travel Date\n• From – To\n• Number of seats"
+
+    elif text == "4":
+        reply = "❌ Cancellation Policy:\n• Before 24 hrs: 80% refund\n• Same day: No refund"
+
+    elif text == "5":
+        reply = "📞 Driver Contact:\nDriver will call you 30 minutes before pickup."
+
+    elif text == "6":
+        reply = "👤 Human Support:\nCall / WhatsApp: +91XXXXXXXXXX\nTime: 9 AM – 9 PM"
+
+    else:
+        reply = "⚠️ Invalid option.\nPlease reply with a number (1-6)."
+
+    await update.message.reply_text(reply)
+
+def main():
+    app = ApplicationBuilder().token(BOT_TOKEN).build()
+
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+
+    print("✅ Travels Customer Care Bot is running...")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
